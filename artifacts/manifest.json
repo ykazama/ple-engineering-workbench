@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-12-12T15:56:23Z",
+  "harness": {
+    "name": "engineering-workbench-flash",
+    "model_api": "openai-compatible/google/gemini-3-flash-preview",
+    "tree": "1e2879b4fca875a40e3aea409396345f5c5a1b7f78f8fa42e3a103818c95b301",
+    "files": {
+      ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
+      "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "README.md": "100644 e48af979543653323b1a2cf394a53f44dfeb8fa9",
+      "cli_contract.py": "100644 351611d2e41cca0833f526926195995705231f1c",
+      "design_inputs.py": "100644 ef287507ce39d2db803351beab58e2843a1a7f30",
+      "drawing_tools.py": "100644 71031d1623b752077ac2dba4d5aa462204021e36",
+      "execution_check.py": "100644 f06266a2deb24bc3399fbece579807623190b9e3",
+      "harness.py": "100644 e3894cda0298d0fff04c2055951d0dbbf6e0007c",
+      "host/Caddyfile": "100644 b64161be4f24ae7b3a51051df52e1396bf6aada7",
+      "host/cloudflared.yml": "100644 83d64aa4024255d9411d6347cba159bb86128baa",
+      "ifc_prisms.py": "100644 79cd8dd874e3e25817c243459592f07950da9181",
+      "library_probe.py": "100644 6bc67cca5fd69220c8861ab5bfbed8ece3ebc140",
+      "local.env.example": "100644 00a092e421c288c26d1ac2d3f28253e7102dbf47",
+      "member_author.py": "100644 518303f19475198f53968ef1557fbd971a3d3f9e",
+      "network_design.py": "100644 eba87c197548b2920e62d41a537851ff883ca836",
+      "office_tools.py": "100644 da5bb3523bd6d7e30134ddd9fde683beff0a3830",
+      "requirements.txt": "100644 5747c745aaf90e709734efdc946d7aafea5bb727",
+      "serve.py": "100644 1730580e3674eb9899e778efae977a696135e771",
+      "submission.yaml": "100644 e5738974444b512ffe4dddb8323cbcdb49616c78",
+      "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40",
+      "vision_evidence.py": "100644 d3ee38b8b29ddd2e530f15553793c4bba3bc6138"
+    },
+    "commit": "3279308b5e0d230f3703faca8266c9b324edc849",
+    "dirty": false
+  },
+  "tasks": {
+    "landscape-sheet-revision": {
+      "run": "kaggle-flash-landscape-built-01",
+      "trial": "landscape-sheet-revision__c6PJvPQ",
+      "ended": "ok",
+      "reward": 0.077922,
+      "tree": "1e2879b4fca875a40e3aea409396345f5c5a1b7f78f8fa42e3a103818c95b301",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/output/Memo_to_Callaway_10312026.docx": "9afe350187f8d56c1479cb3616cddba3c07c6b54"
+      },
+      "final_message": "c72815d543b1f3c0ed01369335461cd63c72d143",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}
