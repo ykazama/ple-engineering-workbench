@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: engineering-workbench-flash
+name: engineering-workbench-v4
 model_api: google-cloud/gpt-oss-120b
 install: >-
   uv venv --python 3.12 /opt/harness/venv
@@ -21,6 +21,6 @@ serve: /opt/harness/venv/bin/python {src}/serve.py
 env:
   REASONING_EFFORT: "medium"
   TOKEN_LIMIT_FIELD: "max_tokens"
-  MAX_OUTPUT_TOKENS: "4096"
-  COMPACT_AT_TOKENS: "36000"
+  MAX_OUTPUT_TOKENS: "8192"
+  COMPACT_AT_TOKENS: "30000"
   PLE_NATIVE_IMAGES: "0"

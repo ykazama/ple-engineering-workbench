@@ -1,10 +1,22 @@
-The commitment to the **11/30/2026** resubmittal date is feasible, provided that the critical coordination with the Fire Department (CCFD) and the landscape architect’s turnaround are maintained. The L-4 revision involves a significant increase in street trees (from 58 to 208), which will be incorporated as a clerical redline along with an update to the irrigation demand worksheet.
+The L-4 street tree revision has been integrated into the project's calculations, and the updated documentation is prepared for the 11/30 resubmittal. Based on the current resubmittal tracker and the status of the landscape revisions, we can commit to the 11/30/2026 date, provided that the client confirms the park amenity program and legal counsel approves the turf compliance note by mid-November.
 
-**Key Findings:**
-- **Landscape:** We are proceeding with the tree count increase (1 tree per 20 LF) but holding the turf on Parcel A based on the legal exemption for single-family residential projects (AB 356).
-- **Irrigation:** Annual demand will increase from **3.28 to ~4.20 acre-feet** due to the additional trees.
-- **Critical Path:** The 11/10 call with Capt. Roark (CCFD) is the primary constraint for the civil sheets, and the 11/13 deadline for Ocotillo’s revised L-sheets is the primary constraint for the landscape package.
-- **Mapping:** Neil Petrosyan confirmed the Tentative Map is valid through 2028, but we are prioritizing the 12/18 recordation to meet the client's year-end requirements.
+### Deliverables
+The following files have been saved to the `output/` directory:
+- **`Memo_to_Nokes_Landscape_Revision.docx`**: A formal memo to Garrett Nokes (Callaway Land Partners) dated 10/31/2026, evaluating the resubmittal schedule and listing prerequisites for the 11/30 commitment.
+- **`DSR_Ph3_Turf_Planting_Tabulation_REVISED.xlsx`**: Updated street tree counts for Phase 3.
+- **`DSR_Irrigation_Demand_Worksheet_REVISED.xlsx`**: Updated irrigation demand calculations reflecting the increased tree count.
 
-**Deliverables:**
-- `output/Memo_to_Callaway_10312026.docx`: Memorandum dated 10/31/2026 for signature, detailing the project status, landscape revisions, and the schedule for the 11/30 resubmittal.
+### Key Results and Findings
+- **Comment L-4 Resolution**: The street tree count was increased from 58 to **208 trees** to meet the Clark County standard of 1 tree per 20 linear feet (LF) across the 4,160 LF of frontage (Windmill Ln., Interior Collector, and Rainbow Blvd.).
+- **Irrigation Demand Update**: The increased tree count (now 224 total trees including the park and monument) raised the total annual irrigation demand to **4.20 acre-feet/year**, an increase of 0.92 ac-ft/yr from the original submittal.
+- **Schedule Commitment**: The 11/30/2026 resubmittal to Yeoman is achievable. The internal completion target is **11/22/2026** to allow for QC and assembly.
+- **Prerequisites for Commitment**:
+    1.  **Park Amenity Program**: Callaway must confirm the Parcel A (HOA Park) layout by 11/04/2026 to finalize Sheets L-2 and L-3.
+    2.  **Legal Approval**: Counsel (Adrienne Vogel) must approve the functional turf compliance note for Sheet L-1 (addressing Comment L-2).
+    3.  **Fire Coordination**: Final concurrence from CCFD (Capt. Roark) on the second point of access.
+    4.  **County Mapping**: Confirmation of Schedule B plot requirements from the County Surveyor.
+
+### Source References
+- **Comment Letter**: CC-PW 1st Review (10/09/2026), Comment L-4.
+- **Tracker**: `DSR_Ph3_Resubmittal_Tracker.xlsx` (Milestones and Outstanding Items).
+- **Tabulations**: `DSR_Ph3_Turf_Planting_Tabulation.xlsx` (Frontage & Trees sheet).

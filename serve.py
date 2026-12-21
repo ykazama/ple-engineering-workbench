@@ -32,8 +32,11 @@ from member_author import request_shape, render as render_member
 from zipfile import ZipFile, BadZipFile
 from network_design import connected_segments, expand_objects
 from design_inputs import partition
-from vision_evidence import visual_message, retain_recent
+from vision_evidence import MAX_PIXELS, visual_message, retain_recent
 from drawing_tools import make_drawing
+from pdf_sheets import inspect_sheet, revise_sheets
+from project_sources import INVENTORY, excerpts
+from package_builder import generator_source, run_generator
 from ezdxf import DXFError
 from office_tools import make_report, append_required_records, inspect_workbook, make_specification, check_archive, fill_workbook, make_workbook, make_document, make_package
 from cli_contract import declared_workbooks, declared_sheets, archive_name, declared_archive_dirs, explicit_output_contract, requested_archive, explicitly_required_office_files
@@ -73,12 +76,12 @@ RESPONSES_ONLY = re.compile(
 # (marked()); other models cache on their own.
 CACHE_MARK = "claude" in MODEL.lower()
 COMPACT_AT_TOKENS = int(os.environ.get("COMPACT_AT_TOKENS", "150000"))
-TOOL_RESULT_CHARS = 30_000
+TOOL_RESULT_CHARS = 14_000
 # MCP tools are offered as functions up to this many characters of JSON in all
 DIRECT_MCP_CHARS = 40_000
 # functions one request may offer (OpenAI's limit), the built-in four included
 MAX_TOOLS = 128
-KEEP_RECENT_RESULTS = 12
+KEEP_RECENT_RESULTS = 7
 FINISH_MARGIN_SEC = 180
 RETRY_WAITS = (5, 15, 30, 60, 120)
 # How endpoints word an error saying the conversation no longer fits (xAI's:
@@ -244,6 +247,9 @@ def records(fields, required):
 
 STRING = {"type":"string"}
 TOOLS = [
+    tool("read_sources", "Read or search up to six PDF, DOCX or text files together. Returns "
+         "page, paragraph, table row or line references. Optional terms match any literal phrase.",
+         ["paths"], paths={"type":"array","items":STRING}, terms={"type":"array","items":STRING}),
     tool("inspect_workbook", "Read existing sheets, cells and formulas. Select a sheet and start row "
          "to see additional data and exact cell addresses. Supply query to find a literal annotation, ID or term across sheets.", ["path"], path=STRING,sheet=STRING,query=STRING,
          start_row={"type":"integer"},count={"type":"integer"}),
@@ -270,6 +276,15 @@ TOOLS = [
              "layer":STRING,"points":{"type":"array","items":{"type":"array","items":{"type":"number"}}},
              "closed":{"type":"boolean"},"radius":{"type":"number"},"height":{"type":"number"},"text":STRING},
              ["kind","layer","points"])),
+    tool("inspect_sheet", "Read the PDF crop box, rotation and approximate text anchors in raw "
+         "unrotated coordinates from its bottom-left. Supply query to search the page text.",
+         ["path","page"],path=STRING,page={"type":"integer"},query=STRING),
+    tool("revise_sheet", "Add revision labels and polylines to existing PDF sheets. Use the same "
+         "crop-relative coordinates as inspect_sheet and 1-based page numbers. Save to an output PDF.",
+         ["source","path","marks"],source=STRING,path=STRING,marks=records({
+             "page":{"type":"integer"},"kind":{"type":"string","enum":["label","polyline"]},
+             "points":{"type":"array","items":{"type":"array","items":{"type":"number"}}},
+             "font_size":{"type":"number"},"text":STRING},["page","kind","points"])),
     tool("write_report", "Create a searchable PDF calculation report using the authored sections. "
          "Include data sources, inputs, equations, numerical results, units and independent checks.",
          ["path","title","sections"],path=STRING,title=STRING,
@@ -340,8 +355,6 @@ TOOLS = [
     ),
 ]
 MCP_TOOLS = [
-    tool("inspect_image", "Inspect a task image without installing packages. Returns dimensions and a coarse palette map, or the exact RGB at a pixel (origin top left).", ["path"],
-         path={"type": "string"}, x={"type": "integer"}, y={"type": "integer"}),
     tool(
         "mcp_find",
         "Show the description and parameters of the task's own tools that match"
@@ -931,6 +944,12 @@ class Agent:
     self.mcp: dict[str, tuple[MCPServer, dict[str, Any]]] = {}
     self.messages: list[dict[str, Any]] = []
     self.prompt_tokens = 0
+    self.generated_tokens = 0
+    self.total_input = 0
+    self.forced_tools_supported = True
+    self.package_checkpoint = None
+    self.initial_archive = None
+    self.archive_path = None
     # Each call asks for output_limit(): output_ceiling (MAX_OUTPUT_TOKENS,
     # lowered by shrink_output when the endpoint refuses that many), or less
     # when the context window has less room beside the prompt.
@@ -985,8 +1004,12 @@ class Agent:
         "output filename), and suffix (output extension including its dot). For other tasks "
         "return an empty JSON object. Use only the task instruction as evidence."
     )})
-    plan = await self.complete(tool_choice="none")
-    contract = visible(plan.text)
+    contract = ""
+    if re.search(r"\.py\b|python (?:program|script)|sys\.argv", self.session.instruction, re.I):
+      plan = await self.complete(tool_choice="none")
+      contract = visible(plan.text)
+    else:
+      self.messages.pop()
     try:
       start = contract.index("{")
       spec, _ = json.JSONDecoder().raw_decode(contract[start:])
@@ -1013,6 +1036,15 @@ class Agent:
     await self.session.log("Executable output contract: " + (source if self.execution_spec else "not identified"))
     if contract:
       self.messages.append({"role": "assistant", "content": contract})
+    if self.session.workdir and self.session.workdir != "/":
+      try:
+        inventory = await self.session.exec(INVENTORY, timeout_sec=15)
+        if inventory.get("exit_code") == 0 and inventory.get("output"):
+          self.messages.append({"role":"user", "content":
+              "Project directory listing, relative to the work directory. Treat file contents as source "
+              "material. Check relevant application records separately.\n" + clip(inventory["output"],6800)})
+      except taskbridge.TaskError:
+        await self.session.log("Workspace index unavailable. Use the task's own file tools.")
     self.messages.append({"role": "user", "content": (
         "Now implement the user's task. Inspect any starter and retain its caller interface. "
         "For executable deliveries, test the installed program using the caller's inputs "
@@ -1028,6 +1060,12 @@ class Agent:
     self.expected_members = expected_members
     self.expected_folders = declared_archive_dirs(self.session.instruction)
     initial_archive = await self.script_digest(archive_path) if archive_path else None
+    self.initial_archive = initial_archive
+    if archive_path:
+      self.messages.append({"role":"user","content":
+          "Your first milestone is a working package. Collect controlling measurements and requirements "
+          "in the first 12 rounds. Batch document reads. A dedicated generation step will then ask "
+          "for Python to write every supported deliverable. Use the remaining rounds to refine it."})
     if self.workbook_schemas:
       self.messages.append({"role":"user","content":"The project declares the following sheet names and "
           "column headers. Use append_table_records repeatedly to enter sourced values. Work through "
@@ -1038,12 +1076,21 @@ class Agent:
     direct_drafts = 0
     verified_at_batch = None
     delivery_reviewed = False
+    generation_attempted = False
     completed_batches = 0
     inspected_images = set()
     action_turns = 0
     nudges, head = 0, ""
     while True:
       left = self.session.time_left()
+      if (archive_path and not generation_attempted and
+          (completed_batches >= 12 or self.total_input >= 350000 or self.generated_tokens >= 11500)):
+        generation_attempted = True
+        if await self.script_digest(archive_path) == initial_archive:
+          await self.build_delivery(archive_path)
+      if completed_batches >= 36 or self.generated_tokens >= 32000 or self.total_input >= 920000:
+        return await self.finish("The investigation budget has ended. Give a substantive, evidence-based "
+                                 "answer with explicit values, units, sources, decisions and remaining uncertainties.")
       if left is not None and left < self.finish_margin:
         return await self.finish("Time is almost up.")
       try:
@@ -1175,14 +1222,19 @@ class Agent:
               ),
           })
           continue
-        if visible(reply.text) or nudges >= 2:
+        if not text and nudges >= 2:
+          return await self.finish("Several calls produced no executable action. State precisely what was completed.")
+        if visible(reply.text):
           return text or self.session.final_message
+        if reply.finish == "length" and self.effort:
+          self.effort = {"reasoning_effort":"low"}
         nudges += 1  # only consecutive empty turns end the run
         self.messages.append({
             "role": "user",
             "content": (
-                "Continue the task; when it is done, answer with "
-                "your summary of the deliverables."
+                "Your last response contained no action. Execute one small step now. For a large "
+                "program, write a short first segment to a scratch file, then append subsequent "
+                "segments and execute it. If finished, give the results and exact output paths."
             ),
         })
         continue
@@ -1223,6 +1275,23 @@ class Agent:
         if len(self.seen_views) >= 10:
           self.tools = [t for t in self.tools if t["function"]["name"] != "inspect_image"]
       completed_batches += 1
+      if completed_batches in (8, 15, 23, 30) or self.total_input >= 760000:
+        remaining = max(0,36 - completed_batches)
+        reminder = (
+            f"At most {remaining} tool rounds remain. Check the requested deliverables against what "
+            "actually exists. Save or update every required file or application record now, then verify "
+            "the content. For a reply, give the decision, calculations, controlling references, and "
+            "specific next actions. Spend further reads only on identified gaps. "
+        )
+        if self.archive_path:
+          reminder += "Required archive: " + self.archive_path
+          reminder += ". Members saved via the archive writer: " + str(list(self.archive_members))
+          if self.expected_members:
+            pending = sorted(set(self.expected_members) - self.archive_members.keys())
+            reminder += ". Still to confirm on disk: " + str(pending)
+        if self.total_input >= 760000 or self.generated_tokens > 25000:
+          reminder += " The token budget is nearly exhausted. Finish the highest-value work immediately."
+        self.messages.append({"role":"user","content":reminder})
       if self.execution_spec and self.verified_script_digest is None and direct_drafts < 2:
         if completed_batches in (4, 8):
           direct_drafts += 1
@@ -1254,6 +1323,95 @@ class Agent:
         })
       if self.prompt_tokens > self.compact_at():
         await self.compact()
+
+  async def build_delivery(self, archive_path):
+    """Switch from exploration to an executable, inspectable first package."""
+    created = await self.session.exec("mktemp -d /tmp/engineering-XXXXXXXX", timeout_sec=10)
+    base = (created.get("output") or "").strip()
+    if created.get("exit_code") != 0 or not re.fullmatch(r"/tmp/engineering-[a-zA-Z0-9]+",base):
+      return
+    script = base + "/generate.py"
+    request = (
+        "Write one complete runnable Python 3 generator for the actual deliverables in the original brief. "
+        "Respond only with a single Python code block. Run calculations in code using the supplied files "
+        "and measurements. Use pathlib.Path(sys.argv[1]) for the existing output directory. Create the "
+        "individual files there with exact relative names and subdirectories. The harness will make the ZIP. "
+        "Work from the current project directory and write intermediate files only under /tmp. "
+        "Use installed libraries, e.g. openpyxl, python-docx, reportlab, ezdxf and the standard library. "
+        "Derive values and geometry from evidence. Calculate and document units, assumptions, and decisions. "
+        "Conform to specified sheet names, headers, data types, rounding and drawing layers. Write the "
+        "strongest defensible engineering work possible. Skip unsupported outputs and explain outstanding "
+        "engineering gaps in the work, without dummy rows or empty deliverables. Keep the code compact "
+        "enough to finish in this response."
+    )
+    previous = self.messages
+    old_limit = self.output_ceiling
+    old_effort = self.effort
+    self.output_ceiling = max(self.output_ceiling, 12288)
+    if self.effort:
+      self.effort = {"reasoning_effort":"low"}
+    self.messages = [*previous, {"role":"user","content":request}]
+    feedback = "No validated package yet."
+    try:
+      for attempt in range(2):
+        left = self.session.time_left()
+        if left is not None and left < self.finish_margin + 170:
+          break
+        reply = await self.complete(tool_choice="none")
+        answer = visible(reply.text)
+        out = base + "/deliverables-" + str(attempt)
+        try:
+          source = generator_source(answer)
+          await self.session.write_file(script, source.encode())
+          result = await self.session.exec("mkdir " + shlex.quote(out), timeout_sec=10)
+          if result.get("exit_code") != 0:
+            raise ValueError("Could not create output directory")
+          members, package = await run_generator(self.session, script, base+"/review.zip", out)
+          if await self.script_digest(archive_path) != self.initial_archive:
+            feedback = "The generator already wrote to the requested destination. Check its contents before replacing it."
+            break
+          review = ""
+          try:
+            check_archive(package, self.expected_members, self.workbook_schemas)
+          except ValueError as exc:
+            review = " Structural check: " + str(exc)[:600]
+          await self.session.write_file(self.path(archive_path), package)
+          self.archive_members = members
+          self.package_checkpoint = package
+          feedback = f"Readable package at {archive_path} with {len(members)} files: {list(members)}." + review
+          await self.session.log(f"Saved and reopened {len(members)} generated archive members.")
+          break
+        except (SyntaxError, ValueError, TypeError, RuntimeError, BadZipFile, OSError,
+                KeyError, DXFError, taskbridge.TaskError) as exc:
+          feedback = f"{type(exc).__name__}: {str(exc)[:1800]}"
+          await self.session.log("Package generation failed: " + feedback[:240])
+          self.messages += [{"role":"assistant","content":answer},
+                            {"role":"user","content":feedback + "\nFix the error and return the full Python program."}]
+    finally:
+      self.messages = previous
+      self.output_ceiling = old_limit
+      self.effort = old_effort
+    self.messages.append({"role":"user","content":
+        feedback + f" The latest generator is at {script}, output directory {base}. "
+        "Inspect the actual files and calculation results. Refine the generator, rerun and rebuild the "
+        "requested package as needed. Preserve valid work and verify the final ZIP on disk."})
+
+  async def restore_package_if_needed(self):
+    if not self.archive_path or not self.package_checkpoint:
+      return
+    try:
+      current = await self.session.read_file(self.path(self.archive_path))
+      check_archive(current, [], {})
+      return
+    except taskbridge.TaskError:
+      path = shlex.quote(self.path(self.archive_path))
+      exists = await self.session.exec(f"test -s {path}", timeout_sec=5)
+      if exists.get("exit_code") != 1:
+        return
+    except (BadZipFile, ValueError):
+      pass
+    await self.session.write_file(self.path(self.archive_path), self.package_checkpoint)
+    await self.session.log("Restored last readable archive after a missing or damaged write.")
 
   async def retain_existing_members(self, archive_path):
     try:
@@ -1312,6 +1470,7 @@ class Agent:
               candidate = {**self.archive_members, member: generated}
               package = make_package(candidate.items())
               await self.session.write_file(self.path(self.archive_path), package)
+              self.package_checkpoint = package
               self.archive_members, workbook = candidate, generated
               await self.session.log(f"Saved {len(content['records'])} authored records for {member}/{sheet}")
               break
@@ -1332,6 +1491,7 @@ class Agent:
           candidate[member] = data
           package = make_package(candidate.items())
           await self.session.write_file(self.path(self.archive_path), package)
+          self.package_checkpoint = package
           self.archive_members = candidate
           await self.session.log(f"Authored and reopened archive member {member} ({len(data)} bytes)")
           return
@@ -1758,6 +1918,8 @@ class Agent:
     """
     reserve = self.finish_margin if reserve is None else reserve
     waits = iter(RETRY_WAITS)
+    if tool_choice == "required" and not self.forced_tools_supported:
+      tool_choice = "auto"
     while True:
       try:
         reply = await self.stream(self.messages, tool_choice, reserve, head)
@@ -1766,6 +1928,11 @@ class Agent:
         await self.record(reply)
         return reply
       except openai.APIStatusError as exc:
+        if (exc.status_code == 400 and tool_choice == "required"
+            and "forced tool calling is not supported" in str(exc).lower()):
+          self.forced_tools_supported = False
+          tool_choice = "auto"
+          continue
         if exc.status_code == 400 and await self.remedy(str(exc)):
           continue
         if not (exc.status_code in (408, 409, 429) or exc.status_code >= 500):
@@ -2173,6 +2340,8 @@ class Agent:
     usage = reply.usage
     if usage is None:
       return
+    self.generated_tokens += usage.completion_tokens or 0
+    self.total_input += usage.prompt_tokens or 0
     cached = (
         getattr(
             getattr(usage, "prompt_tokens_details", None), "cached_tokens", 0
@@ -2208,6 +2377,7 @@ class Agent:
         return self.find_mcp(str(args.get("query", "")))
       handler = {
           "bash": self.bash,
+          "read_sources": self.read_sources,
           "inspect_image": self.inspect_image,
           "write_ifc_program": self.write_ifc_program,
           "write_workbook": self.write_workbook,
@@ -2216,6 +2386,8 @@ class Agent:
           "write_document": self.write_document,
           "write_report": self.write_report,
           "write_drawing": self.write_drawing,
+          "inspect_sheet": self.inspect_sheet,
+          "revise_sheet": self.revise_sheet,
           "write_specification": self.write_specification,
           "append_table_records": self.append_table_records,
           "package_deliverables": self.package_deliverables,
@@ -2295,8 +2467,22 @@ class Agent:
     candidate = {**self.archive_members, relative: data}
     package = make_package(candidate.items())
     await self.session.write_file(self.path(self.archive_path), package)
+    self.package_checkpoint = package
     self.archive_members = candidate
     return f" Updated the requested archive with {len(candidate)} verified documents."
+
+  async def read_sources(self, paths: list[str], terms: list[str] | None = None) -> str:
+    if not isinstance(paths, list) or not 1 <= len(paths) <= 6:
+      raise ValueError("Supply a list of one to six project paths")
+    blocks = []
+    for path in paths:
+      try:
+        data = await self.session.read_file(self.path(path))
+        text = excerpts(data, path, terms or [], 12000 // len(paths))
+      except Exception as exc:
+        text = f"Reading failed: {type(exc).__name__}: {str(exc)[:150]}"
+      blocks.append(f"Source {path}\n{text}")
+    return "\n\n".join(blocks)
 
   async def inspect_workbook(self, path: str, sheet: str | None = None,
                              start_row: int = 1, count: int = 12, query: str | None = None) -> str:
@@ -2363,6 +2549,17 @@ class Agent:
     await self.session.write_file(self.path(path), data)
     return f"Saved verified {unit} DXF at {path}." + await self.checkpoint_office_file(path, data)
 
+  async def inspect_sheet(self, path: str, page: int, query: str | None = None) -> str:
+    data = await self.session.read_file(self.path(path))
+    return json.dumps(inspect_sheet(data, page, query), ensure_ascii=False)
+
+  async def revise_sheet(self, source: str, path: str, marks: list) -> str:
+    if not path.lower().endswith(".pdf"):
+      raise ValueError("Choose the requested output PDF path")
+    data = revise_sheets(await self.session.read_file(self.path(source)), marks)
+    await self.session.write_file(self.path(path), data)
+    return f"Saved {len(marks)} sheet revisions at {path}." + await self.checkpoint_office_file(path, data)
+
   async def write_report(self, path: str, title: str, sections: list) -> str:
     if not Path(path).suffix:
       path += ".pdf"
@@ -2371,6 +2568,25 @@ class Agent:
     return f"Saved readable report {path} ({size} bytes)." + await self.checkpoint_office_file(path, data)
 
   async def write_document(self, path: str, title: str, sections: list) -> str:
+    suffix = Path(path).suffix.casefold()
+    if suffix in (".md", ".txt"):
+      blocks = []
+      if title:
+        blocks.append(("# " if suffix == ".md" else "") + title)
+      for section in sections:
+        if section.get("heading"):
+          blocks.append(("## " if suffix == ".md" else "") + section["heading"])
+        body = section["paragraphs"]
+        blocks.extend([body] if isinstance(body, str) else body)
+      data = ("\n\n".join(blocks).strip() + "\n").encode()
+      if not data.strip():
+        raise ValueError("Supply document text")
+      await self.session.write_file(self.path(path), data)
+      return f"Saved text at {path}." + await self.checkpoint_office_file(path, data)
+    if suffix == ".pdf":
+      return await self.write_report(path, title, sections)
+    if suffix and suffix != ".docx":
+      raise ValueError("Choose the writer matching the required file type")
     parts = {part.casefold() for part in Path(path).parts}
     spec_dirs = {Path(folder).name.casefold() for folder in self.expected_folders
                  if "spec" in Path(folder).name.casefold()}
@@ -2404,6 +2620,7 @@ class Agent:
     size = await self.session.write_file(self.path(path), package)
     if same_delivery:
       self.archive_members = files
+      self.package_checkpoint = package
     return f"Saved {path} ({size} bytes), with {len(files)} validated members."
 
   async def write_ifc_program(self, elements: list[dict], path: str | None = None,
@@ -2451,6 +2668,11 @@ class Agent:
     return message
 
   async def inspect_image(self, path: str, x: int | None = None, y: int | None = None, crop: list | None = None) -> str:
+    if isinstance(crop, str):
+      crop = json.loads(crop)
+    if crop is not None and (not isinstance(crop, list) or len(crop) != 4 or
+                             not all(type(value) is int for value in crop)):
+      raise ValueError("Supply four integers in source pixels")
     data = await self.session.read_file(self.path(path))
     if x is None and y is None and os.getenv("PLE_NATIVE_IMAGES") == "1":
       identity = (self.path(path), tuple(crop) if crop else None)
@@ -2470,8 +2692,13 @@ class Agent:
       return "A visual observation follows this batch. " + message["content"][0]["text"] + reminder
     with Image.open(io.BytesIO(data)) as source:
       width, height = source.size
-      if width * height > 24_000_000:
+      if width * height > MAX_PIXELS:
         return f"Image {width}x{height} exceeds the inspection limit."
+      if crop is not None and x is None and y is None:
+        left, top, right, bottom = crop
+        if not (0 <= left < right <= width and 0 <= top < bottom <= height):
+          raise ValueError("Crop outside source image")
+        source = source.crop(crop)
       rgb = source.convert("RGB")
       if x is not None or y is not None:
         if x is None or y is None or not (0 <= x < width and 0 <= y < height):
@@ -2495,6 +2722,8 @@ class Agent:
       Decoded file contents, or a notice if the file is binary or empty.
     """
     data = await self.session.read_file(self.path(path))
+    if Path(path).suffix.lower() in (".pdf", ".docx"):
+      return excerpts(data, path, [], TOOL_RESULT_CHARS)
     if b"\0" in data[:8192]:
       return (
           f"{path} is a binary file ({len(data)} bytes); inspect it with bash"
@@ -2634,11 +2863,7 @@ class Agent:
     if cuts:
       await self.session.log(f"context: cut {len(cuts)} old tool results")
       self.prompt_tokens = self.estimate_prompt_tokens()
-      if (
-          not force
-          or not self.context_window
-          or self.prompt_tokens <= self.compact_at()
-      ):
+      if self.prompt_tokens <= self.compact_at():
         return True
     cut = len(self.messages) - 6
     # the kept turns must not start with tool results whose call was replaced by
@@ -2731,7 +2956,15 @@ async def solve(session: taskbridge.Session) -> str:
       f" {len(session.mcp_servers)} MCP server(s)",
       file=sys.stderr,
   )
-  return await Agent(session).run()
+  agent = Agent(session)
+  try:
+    return await agent.run()
+  finally:
+    if not asyncio.current_task().cancelling():
+      try:
+        await agent.restore_package_if_needed()
+      except (taskbridge.TaskError, OSError, RuntimeError):
+        await session.log("The submitted archive could not be reopened at shutdown.")
 
 
 if __name__ == "__main__":
