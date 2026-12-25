@@ -9,9 +9,36 @@ from docx import Document
 from openpyxl import Workbook, load_workbook
 
 
-def inspect_workbook(data, sheet=None, start_row=1, count=12, query=None):
+def workbook_overview(workbook):
+    """Locate promising header rows and their adjacent data without assuming a schema."""
+    profile = []
+    for sheet in workbook.worksheets[:20]:
+        sample = []
+        for cells in sheet.iter_rows(max_row=min(sheet.max_row or 24, 24),
+                                     max_col=min(sheet.max_column or 30, 30)):
+            row = [cell for cell in cells if cell.value is not None and str(cell.value).strip()]
+            if not row:
+                continue
+            strings = sum(cell.data_type == "s" for cell in row)
+            sample.append((strings, len(row), row))
+        details = {"sheet":sheet.title, "rows":sheet.max_row, "columns":sheet.max_column}
+        if sample:
+            header = max(range(len(sample)), key=lambda index: sample[index][:2])
+            details["possible_header"] = {
+                c.coordinate:str(c.value)[:70] for c in sample[header][2][:18]}
+            if header + 1 < len(sample):
+                details["example"] = {
+                    c.coordinate:str(c.value)[:80] for c in sample[header+1][2][:8]}
+        profile.append(details)
+    return {"profiles":profile, "more_sheets":workbook.sheetnames[len(profile):],
+            "sampling":"First 24 rows and 30 columns only. Confirm headers against source sheets."}
+
+
+def inspect_workbook(data, sheet=None, start_row=1, count=12, query=None, overview=False):
     wb = load_workbook(BytesIO(data), read_only=True, data_only=False)
     try:
+        if overview and not query and not sheet:
+            return workbook_overview(wb)
         if sheet and sheet not in wb.sheetnames:
             raise ValueError(f"Unknown sheet {sheet}; available: {wb.sheetnames}")
         if query and str(query).strip():
@@ -105,11 +132,67 @@ def make_document(title, sections):
     for section in sections:
         if section.get("heading"):
             doc.add_heading(section["heading"], 1)
-        for paragraph in section["paragraphs"]:
+        paragraphs = section["paragraphs"]
+        if isinstance(paragraphs, str):
+            paragraphs = [part.strip() for part in paragraphs.splitlines() if part.strip()]
+        if not paragraphs or not all(isinstance(part, str) for part in paragraphs):
+            raise ValueError("A document section needs a list of text paragraphs")
+        for paragraph in paragraphs:
             doc.add_paragraph(paragraph)
     stream = BytesIO()
     doc.save(stream)
     return stream.getvalue()
+
+
+def fill_document(source, changes):
+    """Apply anchored substitutions across Word runs, including table cells."""
+    doc = Document(BytesIO(source))
+    paragraphs = list(doc.paragraphs)
+    cells_seen = set()
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                if cell._tc not in cells_seen:
+                    paragraphs.extend(cell.paragraphs)
+                    cells_seen.add(cell._tc)
+    if not changes:
+        raise ValueError("Supply at least one revision")
+    count = 0
+    for change in changes:
+        old, new = change["find"], change["replace"]
+        if not old or not isinstance(new,str) or old == new:
+            raise ValueError("A substitution needs a nonempty anchor and different replacement text")
+        selected = []
+        for paragraph in paragraphs:
+            runs = paragraph.runs
+            text = "".join(run.text for run in runs)
+            hits = list(re.finditer(re.escape(old), text))
+            if hits:
+                selected.append((runs,hits))
+        total = sum(len(hits) for _,hits in selected)
+        if not total or (total > 1 and not change.get("all_occurrences")):
+            raise ValueError(f"Found {total} occurrences of {old[:80]!r}. Choose a unique anchor or explicitly request all occurrences.")
+        for runs, hits in selected:
+            starts = []
+            offset = 0
+            for run in runs:
+                starts.append(offset)
+                offset += len(run.text)
+            for hit in reversed(hits):
+                for run, start in zip(runs, starts):
+                    if start >= hit.end() or start + len(run.text) <= hit.start() or not run.text:
+                        continue
+                    if run._r.xpath(".//w:drawing | .//w:object | .//w:fldChar | .//w:instrText"):
+                        raise ValueError("The selected text shares a run with an embedded object or field")
+                    before = run.text[:max(0,hit.start()-start)]
+                    after = run.text[hit.end()-start:]
+                    run.text = before + (new if start <= hit.start() else "") + after
+        count += total
+    stream = BytesIO()
+    doc.save(stream)
+    data = stream.getvalue()
+    Document(BytesIO(data))
+    return data, count
 
 
 def make_specification(number, title, general, products, execution):

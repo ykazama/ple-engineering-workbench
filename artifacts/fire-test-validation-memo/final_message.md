@@ -1,14 +1,26 @@
-I have completed the validation analysis and generated the required documentation. The companion simulation predicts a single-point fire endurance of 131 minutes, which validates against the certified experimental result of 118 minutes within the firm's 15-minute acceptance threshold.
+I have completed the validation memo and associated records for the Phase 1 thermal simulation of the OAS-WUI-01 wall assembly.
 
-### Key Results
-- **Validation Decision**: The simulation is **validated**. The model error of **+13 minutes** (131 min predicted vs. 118 min tested) is within the **15-minute** acceptance criterion and the established validation uncertainty.
-- **Governing Criterion**: The **single-point temperature rise** at thermocouple TC-6 (positioned over a steel tie) governed the results in both the test and the simulation. 
-- **Model Accuracy**: Secondary comparisons show the model captures the thermal bridge effect with high fidelity: the separation between average and peak criteria was **46 min** in simulation vs. **45 min** in the test, and the peak point sat **91 °C** above the mean at governance in simulation vs. **85 °C** in the test.
-- **Next Actions**: No rework is required for the thermal-CFD model. The validation closure (Checklist Item 7) allows the project to proceed to the wildfire-front production runs.
-- **Regulatory**: The validation establishes model accuracy for furnace endurance but does not substantiate the client's wildfire survival claim. This gap remains the focus of the Phase 1 wildfire simulations and the upcoming 10/27/2025 physical test.
+### Key Decisions and Findings
+*   **Validation Result: FAILED.** The simulation prediction ($S = 131\text{ min}$) compared to the certified experimental value ($D = 118\text{ min}$) yields a model error $E$ of $+13\text{ min}$. This exceeds both the firm's 10% acceptance criterion ($11.8\text{ min}$) and the combined validation uncertainty ($u_{val} = 8.77\text{ min}$). The model is resolved as having an $11\%$ optimistic bias.
+*   **Experimental Reference:** I have adopted **$D = 118\text{ min}$** from the certified Red Butte report (RBFMT-25-0918) and Ironwood certification (IWFPE-CERT-25-0374). Bianca Rennert's proposed figure of $129\text{ min}$ was **rejected** for validation purposes per *CFDME-QA-VAL-002 rev 2 §6*, as it lacks third-party certification and laboratory reissuance.
+*   **Assembly Confirmation:** The simulation used the **revC** geometry ($50/205/50$ mm with 9-gauge ties). This matches the certified test specimen. The **revD** geometry received on 10/09/2025 was not used in the companion run and does not affect this validation.
+*   **Diagnostics:** 
+    *   The model correctly captures global thermal lag (separation between average and single-point criteria was $45\text{ min}$ in test vs. $46\text{ min}$ in sim).
+    *   The error is localized to the steel ties: the simulation over-predicted the local temperature bias at the tie by $6.2^\circ\text{C}$ at the moment of governance.
+    *   **Rework:** Future efforts must focus on the tie-to-concrete contact resistance in the CFD setup. No rework has been initiated.
+*   **Wildfire Claim:** This exercise validates performance for E119 furnace conditions only. It does **not** establish the buffelgrass wildfire claim; that gap remains open until the 10/27/2025 confirmatory test.
 
 ### Deliverables
-- **Validation Memo**: `output/CFDME-2025-041_Validation_Memo.docx` (DOCX format, containing the full comparison, error analysis, and reviewer disposition).
-- **Updated Manifest**: `output/CFDME-2025-041_deliverable_manifest.xlsx` (Includes the validation memo as deliverable D10).
-- **Communication Draft**: `output/Bianca_paragraph.txt` (A concise summary for the client explaining the validation and the status of their 129-min figure).
-- **Archive**: `output/deliverables.zip` (Contains the above files).
+*   **Validation Memo:** `output/validation_memo.docx` (and `.pdf`). Contains the full technical comparison, RSS uncertainty calculation, and diagnostic findings.
+*   **Transmittal Draft:** `output/message_for_bianca.txt`. A concise summary for the client explaining why the simulation is not "validated" for Friday's launch and providing the required stamp language.
+*   **Peer Review Update:** Section 5 of the memo updates the status of **Checklist Item 6** (Closed) and **Item 7** (Closed), while keeping others open pending technical rework and the 10/27 test results.
+
+### Summary of Metrics
+| Metric | Value | Source/Reference |
+| :--- | :--- | :--- |
+| **Prediction ($S$)** | $131\text{ min}$ | Companion Run CFDME-2025-041 |
+| **Experimental ($D$)** | $118\text{ min}$ | RBFMT-25-0918 (Certified) |
+| **Error ($E$)** | $+13\text{ min}$ | $S - D$ |
+| **Criterion** | $11.8\text{ min}$ | 10% of $D$ (FAILED) |
+| **Uncertainty ($u_{val}$)** | $8.77\text{ min}$ | RSS ($u_{num}=4, u_{inp}=6, u_{exp}=5$) |
+| **Max Valid Prediction** | $129\text{ min}$ | $1.1 \times D$ |

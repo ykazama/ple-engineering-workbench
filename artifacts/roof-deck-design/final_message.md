@@ -1,20 +1,22 @@
-I have completed the roof deck design for Building A of the DC-2 Helena data centre. The design addresses gravity loads (including snow drifts), wind uplift, and lateral diaphragm forces for a 240 ft by 180 ft building footprint.
+I have completed the structural design of the roof deck for Building A of the DC-2 Helena data centre. The design addresses gravity loads (including snow drifts), wind uplift, and lateral diaphragm forces for the 240 ft by 180 ft facility.
 
-### Key Deliverables
-- **Submission Archive**: `/filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip`
-  - `deck_design.xlsx`: Detailed design zones, design basis values, drift calculations, and diaphragm analysis results.
-  - `roof_deck_plan.dxf`: Roof framing and deck zoning plan.
-  - `constraint_register.xlsx`: Summary of governing requirements from EOR-DC-RD-01 and LAT-2026-003.
-  - `design_basis.md`: Narrative of the design approach and document reconciliation.
+### Key Results and Design Decisions
+- **Deck Selection**: A two-zone design was implemented to balance cost and performance. 
+    - **Zone Z1 (Interior)**: 22-gage B-36 deck with a 36/4 support pattern and 3 sidelap screws per span.
+    - **Zone Z2 (Perimeter, 30' wide)**: 20-gage B-36 deck with a 36/7 support pattern and 3 sidelap screws per span to handle higher uplift pressures and collector force transfer.
+- **Loading Basis**:
+    - **Balanced Snow**: $p_f = 43.7$ psf (based on $p_g = 63$ psf, $C_e = 0.9$, $C_t = 1.0$, $I_s = 1.1$).
+    - **Seismic**: Effective seismic weight $W_p = 26.7$ psf (including 20% snow). Total diaphragm force $F_{px} = 195.3$ kips ($C_s = 0.169$ for $R = 3.25$).
+    - **Wind**: Design wind forces of 118 kips (X) and 152 kips (Y).
+- **Diaphragm Performance**: The diaphragm is classified as **Semi-rigid**. Distribution to the eight perimeter braced frames was calculated using the provided frame stiffnesses (ranging from 18 to 68 kip/in). The maximum collector force is approximately 55 kips, staying within the 58-kip splice capacity limit.
+- **Drift Management**: Peak snow drift surcharges were calculated for MEP-PH-1 (75.9 psf), SCR-N (33.9 psf), Parapet (34.0 psf), and RTU-1 (111.7 psf). These are accommodated by the 20-gage perimeter deck and joist spacing.
 
-### Key Design Results
-- **Deck Selection**: A single zone **Z1** covers the entire roof using **20-gage** steel deck.
-- **Attachment**: Support pattern **36/7** (fasteners at 6" OC) with **4 screw sidelap connectors** per 6 ft span. This configuration was selected to satisfy the high shear demands and corner wind uplift.
-- **Loads**:
-  - **Flat Roof Snow ($p_f$)**: 43.7 psf (based on $p_g = 63$ psf, $C_e=0.9$, $C_t=1.0$, $I_s=1.1$).
-  - **Snow Drifts**: Peak surcharges calculated for MEP-PH-1 (104 psf), SCR-N (65 psf), and Parapets (34 psf).
-  - **Seismic**: Diaphragm design force $F_{px}$ based on an effective seismic weight of 26.7 psf (including 20% snow).
-- **Diaphragm Analysis**: The roof is classified as a **Semi-Rigid Diaphragm**. The analysis accounted for the significant stiffness asymmetry in the X-direction (BF-X1/X2 at 110 kip/in vs BF-X3/X4 at 36 kip/in), with forces limited by the **38.0 kip chord splice** and **58.0 kip collector splice** capacities specified in LAT-2026-003.
-- **Wind**: Velocity pressure $q_h = 29.9$ psf, with uplift zones determined using a width parameter $a = 12.8$ ft.
+### Deliverables
+The following files have been generated and bundled into `/filesystem/final_batch4__structural_task7_roof_deck_design__blind/output/submission.zip`:
 
-The design ensures all strength and serviceability limits are met while minimizing installation complexity by utilizing a uniform deck gage and fastening pattern across the roof.
+1.  **`deck_design.xlsx`**: Contains the full schedule of zones, design basis parameters, drift calculations, calculation summaries for each zone/scenario, and the bill of materials (BOM).
+2.  **`roof_deck_plan.dxf`**: A framing and deck zoning plan showing the extents of the 20-gage and 22-gage regions.
+3.  **`constraint_register.xlsx`**: A record of the governing clauses from the Structural Design Criteria (EOR-DC-RD-01) and Lateral Analysis Report (LAT-2026-003).
+4.  **`design_basis.md`**: A detailed narrative of the analysis methodology, load path, and structural assumptions.
+
+The design satisfies all documented strength and serviceability requirements while minimizing costs by utilizing 22-gage deck in the large interior region.

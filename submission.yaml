@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: engineering-workbench-v4
+name: engineering-workbench-v7
 model_api: google-cloud/gpt-oss-120b
 install: >-
   uv venv --python 3.12 /opt/harness/venv

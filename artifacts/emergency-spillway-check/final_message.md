@@ -1,19 +1,18 @@
-I have completed the technical review of the Phase 3 emergency spillway for the Callaway project and prepared the required memo to address County Comment G-4.
+I have analyzed the current Phase 3 improvement plans (Sheet C-9), the preliminary detention calculations, and the accepted Master Drainage Study (MDS) to address Dale Yeoman’s comment G-4. My findings and the required technical response for the memo to Callaway are summarized below.
 
-### **Deliverable**
-*   **Memo:** `/filesystem/Memo_to_Callaway_Spillway_2026-10-31.docx`
+### **Key Findings and Decisions**
+1.  **Response to G-4 with Current Sheet**: We **cannot** answer G-4 with what is on Sheet C-9 today. While the sheet includes a "Detail — Emergency Spillway (Weir)," it lacks the specific freeboard dimensioning (showing the 1.29' vertical clearance from 100-yr WSEL to top of berm) and the sizing calculations required by Clark County Public Works. Furthermore, the downstream apron details are currently insufficient to meet RFCD erosion protection standards without supporting hydraulic calculations.
+2.  **Master Drainage Study (MDS) Amendment**: The proposed revisions **will trigger a formal amendment** to the accepted Master Drainage Study (dated 02/28/2022). The Phase 3 preliminary detention calculation (`Reports-Studies/DSR_Ph3_Detention_Calc_prelim.xlsx`) requires **8.1 ac-ft** of storage, which exceeds the **6.4 ac-ft** allocated for Phase 3 in the accepted MDS (`Correspondence/Agency/FCD_MDS_Acceptance_Letter.pdf`). Per the District's acceptance letter, any change to detention allocations requires an amendment.
+3.  **Spillway and Basin Design (Sheet C-9)**:
+    *   **Emergency Spillway**: The crest elevation is **2,858.50'** (Record: Sheet C-17), which is 0.59' above the 100-year WSEL of **2,857.91'** (Record: MDS Page 13). The spillway has a length of **20'** and a capacity of **35.1 cfs** at the top of the berm (Elev. 2,859.20'), which exceeds the routed 100-year peak inflow of **32.1 cfs** (`DSR_Ph3_Detention_Calc_prelim.xlsx`).
+    *   **Basin Notes**: The revised notes must reflect the updated volume (8.1 ac-ft) and the governing outfall cap of **78 cfs** for the combined subdivision.
+4.  **Overflow Path**: Once the overflow leaves the berm via the rip-rap apron, it is directed to the downstream open swale in **Common-Area Parcel "E"** and ultimately exits at the **Windmill Ln. gutter line** (Record: Sheet C-17).
 
-### **Key Technical Results**
-*   **G-4 Disposition:** We **cannot** answer G-4 with the current Sheet C-9. While the structural apron details (15' x 20' grouted rip-rap, $D_{50}$ = 12") and spillway materials (12" x 18" ACB) are provided, the "freeboard dimensioning" is inconsistent (labels vary between 0.60' and 0.71' while calculations show 0.59'), and the "sizing calculations" are missing.
-*   **Spillway Capacity Check:** The spillway as drawn (20' weir length) is hydraulically insufficient. Using the 100-year peak inflow of **32.1 cfs** (source: *Reports-Studies/DSR_Ph3_Detention_Calc_prelim.xlsx*, 09/25/2026), the required head is **0.72'**, which results in a water surface elevation of **2,859.22'** (Crest 2,858.50' + 0.72'). This exceeds the top of berm at **2,859.20'** (source: *Sheet C-9 Section A-A*). The spillway must be lengthened or the berm raised.
-*   **MDS Amendment:** A mandatory **amendment to the Master Drainage Study (MDS Rev 1)** is triggered. The project has shifted from the 42% impervious cover/6.4 ac-ft allocation in the accepted 02/28/2022 MDS to a 65% impervious cover/8.1 ac-ft requirement (source: *Detention Calc, Tab 3*). Per the "Amendments" clause of the **FCD Acceptance Letter**, this deviation requires a formal study revision.
-*   **Overflow Path:** Emergency overflow exits the berm via the spillway into an open swale in **Common-Area Parcel "E"**, discharging to the **Windmill Ln. gutter line**.
+### **Deliverables**
+I have prepared the formal memo as requested:
+*   **Memo to Callaway**: `/filesystem/Memo_to_Callaway_Spillway_2026-10-31.docx`
 
-### **Critical Elevations and Dimensions (Source: Sheet C-9)**
-*   **Basin Bottom:** 2,851.00'
-*   **100-year WSEL:** 2,857.91'
-*   **Spillway Crest:** 2,858.50'
-*   **Top of Berm:** 2,859.20'
-*   **Total Freeboard:** 1.29' (Meets 1.0' requirement, but crest-to-WSEL is only 0.59').
-
-The drainage lead must update the basin geometry to provide the required 8.1 ac-ft of volume and resolve the spillway capacity deficit before resubmitting the plans.
+### **Summary of Calculations**
+*   **Freeboard**: $2,859.20' \text{ (Top of Berm)} - 2,857.91' \text{ (100-yr WSEL)} = 1.29' \text{ (Record: MDS Page 13 / Sheet C-9)}$.
+*   **Spillway Capacity**: $Q = CLH^{1.5} = 3.0 \times 20' \times (0.70')^{1.5} = 35.1 \text{ cfs}$.
+*   **Volume Discrepancy**: $8.1 \text{ ac-ft (Current Design)} - 6.4 \text{ ac-ft (MDS Allocation)} = 1.7 \text{ ac-ft increase}$.

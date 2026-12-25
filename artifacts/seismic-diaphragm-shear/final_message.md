@@ -1,19 +1,22 @@
-I have completed the lateral load path design for Building B at the Continental Divide Data Center. The design incorporates intermediate precast shear walls and a bare steel deck diaphragm, meeting the seismic requirements of ASCE 7-22 for Site Class D in Lewis and Clark County, MT ($S_{DS} = 1.107g$, $S_{D1} = 0.605g$).
+I have completed the delegated lateral design for **Building B**. The design utilizes **Ordinary Precast Shear Walls** ($R=3$, $I_e=1.25$) as the seismic force-resisting system, which was determined to be the most cost-effective choice within the $395,000 budget. The analysis followed the **DAP-2** protocol, considering an envelope of flexible, rigid, and semi-rigid diaphragm behaviors.
 
 ### Key Results
-*   **Seismic Parameters**: Risk Category III, $I_e = 1.25$. Seismic Design Category D.
-*   **SFRS Selection**: Intermediate Precast Shear Walls ($R=4, \Omega_0=2.5, C_d=4$). This system was selected for cost-efficiency while meeting the SDC D requirements.
-*   **Diaphragm Design**: The roof uses a 1.5" 20ga steel deck with varying attachment patterns (P1 to P5) to resist a maximum LRFD unit shear of **969 plf** (N-S loading) and **817 plf** (E-W loading).
-*   **Wall Forces**: The design provides for the transfer of inertia forces from the cantilevered parapets and the main roof diaphragm. Total seismic base shear $V \approx 806$ kips.
-*   **Cost Management**: The design utilizes optimized deck patterns (P1-P5) and chord members (C1-C4) to minimize the installed cost within the $395,000 capital cap.
+- **Seismic Design Parameters**: $S_{DS} = 0.44$, $S_{D1} = 0.24$, SDC D (per `USGS_ASCE7-22_RiskCatIII_SiteClassD`).
+- **Seismic Weight**: Total effective weight of approximately **2,050 kips**, including roof DL (15 psf), 8 RTUs (approx. 66 kips), and tributary wall weights (100 psf).
+- **Diaphragm Design**: A bare steel deck with a **P3 attachment pattern** (36/7, #10 TEK @ 18") was selected to meet the maximum unit shear of **633 plf** in the EW direction and **552 plf** in the NS direction.
+- **Wall Forces**: Maximum design shear wall loads are **114 kips** (EW lines) and **133 kips** (NS lines) per wall line.
+- **Cost Estimate**: The total installed cost for the lateral scope is **$358,960**, satisfying the budget constraints in `PROC-114`. This includes:
+  - **SFRS Premium**: $78,960 (84 panels @ $940 each).
+  - **Connectors**: $153,720 (JC2/RPC-40 connectors).
+  - **Deck Attachment**: $59,584 (P3 pattern).
+  - **Anchorage & Chords**: $66,696 (BA1 base ties, WA1 wall anchors, and C1 chord angles).
 
 ### Deliverables
-The following files have been prepared and bundled into `/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip`:
+The following files have been saved to `/filesystem/final_batch4__structural_task6_seismic_diaphragm_shear__blind/output/submission.zip`:
+- `design_record.json`: Machine-readable design quantities and cost breakdown.
+- `diaphragm_plan.dxf`: Plan views showing $w_{px}$, wall forces $F_x$, chord/collector runs, and deck zones.
+- `seismic_calculations.xlsx`: Detailed sheets for `WEIGHTS`, `BASE_SHEAR`, `DIAPHRAGM_FORCES`, `WALL_FORCES`, `PARAPET_ANCHORAGE`, and `CHORD_FORCES`.
+- `constraint_register.xlsx`: Documented requirements from ASCE 7-22, IBC 2024, SDC-02, and DAP-2.
+- `design_basis.md`: Narrative explaining the SFRS selection, analysis methodology, and cost optimization.
 
-1.  **`design_record.json`**: Machine-readable summary of the seismic basis, member selections (chords, collectors, anchors), and reported design forces.
-2.  **`diaphragm_plan.dxf`**: Detailed plan drawings showing E-W and N-S loading cases, deck attachment zones, chord/collector runs, and design forces.
-3.  **`seismic_calculations.xlsx`**: Full calculation package including seismic weight summation, base shear determination, diaphragm force distribution, and wall line loads.
-4.  **`constraint_register.xlsx`**: A comprehensive log of applied requirements from ASCE 7-22, ACI 318-19, and project-specific criteria (SDC-02, DAP-2).
-5.  **`design_basis.md`**: Narrative explaining the SFRS selection, resolution of document conflicts (e.g., Risk Category discrepancy), and the cost-benefit analysis of the design choices.
-
-The design is governed by the N-S loading case for diaphragm shear and the E-W loading case for the maximum chord force. All components have been verified to meet the amplified seismic force requirements for collectors in SDC D.
+The design satisfies all safety and capacity requirements of the project documents while maintaining a 10% margin under the maximum allowed budget.

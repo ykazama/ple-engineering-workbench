@@ -1,25 +1,18 @@
-To finalize the Phase 3 estimate check for the storm drain and detention section (Section 2), the following findings and corrections have been identified based on the 2026 Clark County Unit Cost Schedule and the Storm Drain HGL report. Note that the plan inspection for structure counts (Sheets C-6, C-8, C-9) was interrupted, so these quantities currently reflect the estimate values or the HGL schedule where applicable.
+I have completed the reconciliation of Section 2 (Storm Drain and Detention) for the Phase 3 Engineer’s Estimate against the Improvement Plans (Sheets C-6, C-8, C-9) and the Storm Drain HGL report.
 
-### **Key Quantity and Pricing Corrections**
-The primary discrepancy identified is in the pipe lengths. Per the project instructions, lengths have been rounded to the next whole foot.
+### Key Results:
+- **Corrected Section 2 Subtotal**: **$1,301,008.50**
+- **Net Change**: An increase of **$24,274.50** to the Section 2 subtotal.
+- **Revised Bond Figure**: Based on the $24,274.50 increase and the standard 15.5% allowance (10% contingency, 4% design/inspection, 1.5% mobilization/bonds), the rounded bond figure increases by approximately **$28,100**.
 
-| Item No. | Description | Source Sheet | Original Qty | Revised Qty | Unit Price | Total Change |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **2.06** | 48" RCP | HGL Report | 687 LF | 688 LF | $258.00 | +$258.00 |
-| **2.08** | 60" RCP | HGL Report | 1,334 LF | 1,134 LF | $372.00 | -$74,400.00 |
-| **2.30** | Catch Basin Type A | Schedule | 12 EA | 12 EA | $4,850.00 | $0.00 |
-| **2.35** | 48" SD Manhole | Schedule | 14 EA | 14 EA | $6,400.00 | $0.00 |
+### Reconciliation Findings:
+1.  **30" RCP Outfall (Item 2.03)**: Added **100 LF** (@ $138/LF). The plans (Sheets C-6 and C-17) show a 30" RCP connecting the basin outlet structure to the existing Phase 2 stub. This was missing from the estimate. Length calculated from a 0.25' drop at 0.25% slope.
+2.  **Basin Excavation (Item 2.44)**: Increased quantity from 10,000 CY to **10,326 CY** (@ $9.75/CY). The plan notes specify a 6.4 acre-foot storage allocation, which equates to 10,325.3 CY.
+3.  **Basin Access Ramp (Item 2.47)**: Added **228 SY** (@ $32/SY). Sheets C-11 and C-18 detail a 15-ft wide aggregate base access ramp descending at 6% from the berm to the basin bottom.
+4.  **Pipe Lengths**: Verified 36", 48", and 60" RCP lengths against the HGL Pipe Schedule and plan stations; existing quantities (870 LF, 687 LF, and 1,334 LF respectively) are accurate and remain unchanged.
+5.  **Structures**: The count of 14 manholes and 12 catch basins stands, as the plans indicate additional inlets (SD-INL-4, 6, 13) and basin-specific structures that align with the carried quantities.
 
-### **Summary of Results**
-*   **60" RCP Quantity**: The estimate carried 1,334 LF, but the pipe schedule (DSR_Ph3_StormDrain_HGL) shows a total of 1,133.97 LF (1,056.72 LF for the main line + 77.25 LF for Line B). This results in a reduction of **200 LF**.
-*   **48" RCP Quantity**: Adjusted from 687 LF to **688 LF** to meet the rounding requirement (actual 687.5 LF).
-*   **Unit Pricing**: All unit prices checked (Items 2.01–2.47) match the published 2026 Clark County Unit Cost Schedule. Specifically, 36" RCP at $172/LF, 48" RCP at $258/LF, and 60" RCP at $372/LF.
-*   **Section 2 Subtotal Impact**: The identified pipe quantity corrections result in a net decrease of **$74,142.00** to the Section 2 subtotal.
+### Deliverables:
+- **Memo to Callaway**: Saved as `Correspondence/Client/Memo_to_Callaway_2026-10-31.docx`. This document includes the line-by-line reconciliation table, the corrected subtotal, and the technical basis for each change.
 
-### **Deliverables and File Paths**
-*   **Corrected Section 2 Subtotal**: Decreased by $74,142.00 from the current draft.
-*   **Reconciliation Table**: Provided above; highlights the significant reduction in 60" pipe costs.
-*   **Memo to Callaway**: The draft was prepared to `Correspondence/Client/Memo_to_Callaway_2026-10-31.docx` summarizing these changes.
-
-**Remaining Uncertainties**:
-The final structure counts for items 2.30–2.42 (Catch Basins, Headwalls, and Riprap) should be cross-verified against the physical counts on sheets C-6, C-8, and C-9 before the bond figure is finalized, as the current subtotal assumes the estimate's counts are correct. The revised bond figure should be calculated by applying the $74,142 reduction to the Engineer's Estimate Grand Total and rounding to the nearest $1,000.
+The estimate now fully accounts for the detention basin's physical requirements and outfall infrastructure as shown on the improvement plans.

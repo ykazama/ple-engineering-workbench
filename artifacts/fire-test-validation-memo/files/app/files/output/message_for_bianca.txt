@@ -1,0 +1,12 @@
+Dear Bianca,
+
+Regarding the validation of the E119 companion simulation for the Phase 1 materials:
+
+The companion simulation predicted an endurance of 131 min based on the single-point thermal-transmission criterion. While this captures the global thermal lag of the assembly very well (within 1 minute of the experimental separation between criteria), the model error compared to the certified 118-minute test result stands at 13 minutes. This exceeds our firm's 10% acceptance criterion (11.8 min). As a result, the Phase 1 predictions should be viewed as having a roughly 11% optimistic bias.
+
+We have reviewed your proposed calibration figure of 129 minutes. While that value would bring the simulation into validation, our procedures require we use the figure in the certified third-party report of record. Only the certifying engineer of record (Ironwood) is authorized to revise the certified rating.
+
+We will proceed with the wildfire exposure phase with this bias in mind. The gap between furnace testing and wildfire performance will be closed by the confirmatory test on 10/27.
+
+Best regards,
+Gordon

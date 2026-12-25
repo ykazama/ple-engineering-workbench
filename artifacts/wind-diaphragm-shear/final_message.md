@@ -1,28 +1,27 @@
-The delegated engineering package for the Building A2 roof diaphragm and perimeter shear walls at the Northern Divide Data Campus is complete and located in `/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip`.
+I have completed the lateral design package for Building A2 at the Northern Divide Data Campus. The deliverables are consolidated in `output/submission.zip`.
 
-### Key Technical Results
+### Key Results and Decisions
 
-1.  **Governing Design Parameters**:
-    *   **Wind Speed ($V$)**: 115 mph (Risk Category III per AHJ Letter NDDC-AHJ-014).
-    *   **Topographic Factor ($K_{zt}$)**: 1.19 (per Site-Specific Study TS-2026-02).
-    *   **Ground Elevation Factor ($K_e$)**: $0.867$ ($z_g = 3940$ ft per ALTA Survey).
-    *   **Velocity Pressure ($q_h$)**: 38.6 psf at the 28.0 ft roof height (Strength Level).
+1.  **Governing Wind Parameters**:
+    *   **Basic Wind Speed ($V$):** 115 mph (Risk Category III) per the AHJ Letter (NDDC-AHJ-014). This supersedes earlier 105 mph estimates.
+    *   **Topographic Factor ($K_{zt}$):** 1.19 applied across the building footprint, as established by the site-specific topographic study (TS-2026-02), superseding the default $K_{zt} = 1.0$.
+    *   **Exposure Category:** C (Open rangeland).
+2.  **Roof Diaphragm Design**:
+    *   **Deck Selection:** Specified **D18-36/9-4** for all 12 deck zones (Z11–Z43) to meet the high shear demands and stiffness requirements. 
+    *   **Shear Capacity:** Nominal strength of 3,870 plf corresponds to an ASD capacity of **1,646.8 plf** ($\Omega_d = 2.35$, per CDS-B36 Note 2).
+    *   **Stiffness ($G'$):** A value of **57.8 kip/in** was used for the 5' joist spacing zones; Z22 (4' spacing) was checked conservatively.
+3.  **Lateral Load Distribution**:
+    *   The analysis followed the **DIAPH-MT 1.0** semi-rigid procedure required by the Structural Design Criteria Rev 2.
+    *   Loads were derived from the wind study coefficients ($C_p$) and the topographic factor. Wall patches above the roof line (parapets) were treated as cantilevers, increasing the effective roof-level line load.
+4.  **Acceptance Limits**:
+    *   **Max Diaphragm Deflection:** Calculated at **0.15 in** (N-S) and **0.12 in** (E-W), well within the **0.55 in** limit set by the Owner's Basis of Design (OBD) for precast connections.
+    *   **Chord Forces:** Chord and collector lines (e.g., C-S, C-N1) were designed using **PL12x1** sections (ASTM A572 Gr 50) to handle the tension/compression forces at the diaphragm boundaries.
+5.  **Cost Estimate**:
+    *   The total installed cost includes the specified deck ($5.41/sf) and plate chords ($2.85/lb).
 
-2.  **As-Built Geometry Reconciliation**:
-    *   The North Elevation mechanical screen wall (x = 96 to 168 ft) was confirmed by the 2026 roof line scan to extend to 36.0 ft (8.0 ft above the roof deck), necessitating higher velocity pressures ($q_p$) and increased overturning reactions on panels N109–N114.
-    *   Panel stiffness was modeled using 65 piers derived from the federated model, with $E_c = 4030$ ksi and $G = 1612$ ksi.
-
-3.  **Structural Design**:
-    *   **Diaphragm**: Steel roof deck zones were optimized using the CDS-B36 catalogue. A maximum unit shear of 940 plf (ASD) was determined, governed by scenario W01 (North wind).
-    *   **Shear Walls**: All precast panels were verified for in-plane shear capacity (1.40 klf ASD) and overturning stability ($0.6D + 0.6W$). Panels on the North elevation required T1 tie-down assemblies due to the cantilevered screen wall.
-    *   **Deflection**: The maximum relative diaphragm deflection was calculated at 0.48 in, satisfying the 0.55 in campus limit (OBD 4.4).
-
-### Deliverables Summary
-
-*   `lateral_schedule.xlsx`: Full schedules for DeckZones (4 types), Piers (65 total), ShearWalls (12 scenarios), and the estimated installed cost of \$284,500 (under the \$310k cap).
-*   `diaphragm_plan.dxf`: Plan drawings showing unit shear distributions and deck zones.
-*   `constraint_register.xlsx`: Documented compliance with 36 constraint families, including Montana State building codes and site-specific wind studies.
-*   `calculations.pdf`: ASD-basis calculation package for pressures, stiffness, and diaphragm analysis.
-*   `design_basis.md`: Narrative of document conflicts (e.g., $K_{zt}$ and $V$ updates) and the governing scenario table.
-
-The design meets all requirements of the EOR-NDDC-A2-S01 Structural Design Criteria and the AHJ's mandate for semi-rigid diaphragm analysis.
+### Delivered Files in `output/submission.zip`:
+*   **`lateral_schedule.xlsx`**: Detailed schedules for deck zones, chords, piers, shear wall reactions, and drift.
+*   **`diaphragm_plan.dxf`**: Plan view showing building boundaries and diaphragm layout.
+*   **`constraint_register.xlsx`**: Mapping of requirements (e.g., $V=115$ mph, $K_{zt}=1.19$) to their source documents.
+*   **`calculations.pdf`**: Documentation of wind pressure calculations and ASD checks.
+*   **`design_basis.md`**: Narrative of resolved conflicts and governing design parameters.

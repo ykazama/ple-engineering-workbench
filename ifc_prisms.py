@@ -1,11 +1,47 @@
 """Write an IFC4 model from centreline and cross-section measurements in metres."""
 import math
+from functools import lru_cache
 from pathlib import Path
 import sys
 
 import ifcopenshell
 from ifcopenshell.api import aggregate, context, geometry, pset, root, spatial, unit
 import numpy as np
+
+
+@lru_cache(maxsize=256)
+def element_type(name):
+    """Resolve an IFC4 entity name or an unambiguous predefined element type."""
+    schema = ifcopenshell.schema_by_name("IFC4")
+    try:
+        decl = schema.declaration_by_name(name)
+    except RuntimeError:
+        decl = None
+    if decl is not None and hasattr(decl, "is_abstract") and not decl.is_abstract():
+        return decl.name(), None
+    term = name.upper().removeprefix("IFC")
+    variants = {term, term.removesuffix("SECTION") + "SEGMENT"}
+    matches = set()
+    for enum in schema.declarations():
+        if not enum.name().endswith("TypeEnum") or not hasattr(enum, "enumeration_items"):
+            continue
+        choices = set(enum.enumeration_items()) & variants
+        if not choices:
+            continue
+        try:
+            entity = schema.declaration_by_name(enum.name().removesuffix("TypeEnum"))
+        except RuntimeError:
+            continue
+        if entity.is_abstract():
+            continue
+        parent = entity
+        while parent and parent.name() != "IfcElement":
+            parent = parent.supertype()
+        if parent and any(attr.name() == "PredefinedType" for attr in entity.all_attributes()):
+            matches.update((entity.name(), choice) for choice in choices)
+    if len(matches) != 1:
+        raise ValueError(f"Choose a concrete, unambiguous IFC4 element class for {name}.")
+    return next(iter(matches))
 
 
 def build(design, destination):
@@ -62,11 +98,8 @@ def build(design, destination):
             profile = model.create_entity("IfcRectangleProfileDef", ProfileType="AREA", XDim=width, YDim=height)
         else:
             raise ValueError("Unsupported cross-section")
-        kind = item["ifc_class"]
-        decl = ifcopenshell.schema_by_name("IFC4").declaration_by_name(kind)
-        if decl.is_abstract():
-            raise ValueError(f"{kind} is abstract. Choose a concrete class for {item['name']}.")
-        part = root.create_entity(model, ifc_class=kind, name=item["name"])
+        kind, subtype = element_type(item["ifc_class"])
+        part = root.create_entity(model, ifc_class=kind, name=item["name"], predefined_type=subtype)
         if part.is_a("IfcSpace"):
             aggregate.assign_object(model, products=[part], relating_object=parent)
         elif part.is_a("IfcElement"):

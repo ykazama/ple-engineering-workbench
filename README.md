@@ -7,8 +7,8 @@ The harness runs one model session in the engineering workspace supplied by the 
 ## What the controller does
 
 1. Inventory the workspace and identify deliverables, file paths, worksheet names and available tools. Search across source documents and workbooks before opening selected passages in detail.
-2. Let the model request calculations, inspect drawings, author documents and write programs in the task environment. Image-capable development models can view a scaled drawing and request a crop in source coordinates.
-3. For a requested ZIP that has not changed, ask the model for a Python generator after a bounded investigation. Run it in scratch space, pass back errors and reopen the package. Keep a readable checkpoint in case a later edit breaks the file. For an executable delivery, test the caller's output path.
+2. Inspect locally available Python packages, survey worksheet headers and retain bounded excerpts alongside the source requests. The model can inspect drawings, author documents and write programs in the task environment. Image-capable development models can view a scaled drawing and request a crop in source coordinates.
+3. When a requested ZIP is absent or incomplete, give the same model an isolated code generation pass with the brief and observations. Run the generator in scratch space, report errors and check the actual documents, records and worksheet columns. Merge repairs into existing work, and retain a checkpoint if a later edit breaks the archive or drops verified required files. For an executable delivery, test the caller's output path.
 4. Return the actual work and any unresolved issues. Reading a workbook or executing a program verifies its interface. Engineering feasibility still requires separate checks.
 
 ## Local verification
@@ -26,6 +26,6 @@ We used the [PLE kit at 5cf736f](https://github.com/google-research/ple/tree/5cf
 
 The included exports come from one fixed harness revision with Gemini 3 Flash Preview, native images enabled, and Gemini 3.1 Flash Lite Preview for tasks requiring a judge. We also evaluated GPT-OSS 120B with native images disabled. Both development configurations used Kaggle Benchmarks. The competition configuration specifies `google-cloud/gpt-oss-120b` and disables native images. The reference to the development build in the manifest records the local run before this configuration change.
 
-Only competition-kit exports are included. We omitted optional trajectories and withheld entire runs containing application data snapshots to protect source materials. A missing task or an export without gradable content receives zero in the artifact comparison. The organizers rescore the submitted artifacts and independently evaluate qualifying entries on hidden tasks.
+Only competition-kit exports are included. We omitted optional trajectories and withheld five complete task exports to protect source materials. Four included application state, and one included an unchanged input workbook inside the generated archive. We retained the original kit records and payloads for all other tasks. A missing task or an export without gradable content receives zero in the artifact comparison. The organizers rescore the submitted artifacts and independently evaluate qualifying entries on hidden tasks.
 
 The included Apache 2.0 license applies to the harness code. Obtain the gated development tasks from Google through the [official dataset](https://huggingface.co/datasets/google/physical-engineerings-last-exam). Generated engineering deliverables are benchmark experiments and require independent professional review before any real-world use.

@@ -1,22 +1,21 @@
-The L-4 street tree revision has been integrated into the project's calculations, and the updated documentation is prepared for the 11/30 resubmittal. Based on the current resubmittal tracker and the status of the landscape revisions, we can commit to the 11/30/2026 date, provided that the client confirms the park amenity program and legal counsel approves the turf compliance note by mid-November.
+I have completed the L-4 street tree revision coordination and the Phase 3 resubmittal schedule check. We can commit to the **11/30/2026** resubmittal date, provided the critical-path items (sealed landscape set and sewer capacity renewal) are completed by mid-November. This date is mandatory to preserve the **12/23/2026** statutory map presentation deadline (NRS 278.360), which is exactly two years after the Phase 1 & 2 recordation.
 
-### Deliverables
-The following files have been saved to the `output/` directory:
-- **`Memo_to_Nokes_Landscape_Revision.docx`**: A formal memo to Garrett Nokes (Callaway Land Partners) dated 10/31/2026, evaluating the resubmittal schedule and listing prerequisites for the 11/30 commitment.
-- **`DSR_Ph3_Turf_Planting_Tabulation_REVISED.xlsx`**: Updated street tree counts for Phase 3.
-- **`DSR_Irrigation_Demand_Worksheet_REVISED.xlsx`**: Updated irrigation demand calculations reflecting the increased tree count.
+### Key Results & Calculations
+- **Tree Count Revision:** Increased the street tree count from 58 to **208 trees** to meet the CCPW Comment L-4 requirement (1 tree per 20 LF for 4,160 LF of frontage). Total site trees increased to **224**.
+- **Irrigation Impact:** Tree irrigation demand increased from 0.45 ac-ft/yr to **1.38 ac-ft/yr**. The total Phase 3 landscape water budget is now **4.20 ac-ft/yr**.
+- **Schedule Decision:** Committed to 11/30 to allow three weeks for agency signature routing before the 12/23 map expiration.
 
-### Key Results and Findings
-- **Comment L-4 Resolution**: The street tree count was increased from 58 to **208 trees** to meet the Clark County standard of 1 tree per 20 linear feet (LF) across the 4,160 LF of frontage (Windmill Ln., Interior Collector, and Rainbow Blvd.).
-- **Irrigation Demand Update**: The increased tree count (now 224 total trees including the park and monument) raised the total annual irrigation demand to **4.20 acre-feet/year**, an increase of 0.92 ac-ft/yr from the original submittal.
-- **Schedule Commitment**: The 11/30/2026 resubmittal to Yeoman is achievable. The internal completion target is **11/22/2026** to allow for QC and assembly.
-- **Prerequisites for Commitment**:
-    1.  **Park Amenity Program**: Callaway must confirm the Parcel A (HOA Park) layout by 11/04/2026 to finalize Sheets L-2 and L-3.
-    2.  **Legal Approval**: Counsel (Adrienne Vogel) must approve the functional turf compliance note for Sheet L-1 (addressing Comment L-2).
-    3.  **Fire Coordination**: Final concurrence from CCFD (Capt. Roark) on the second point of access.
-    4.  **County Mapping**: Confirmation of Schedule B plot requirements from the County Surveyor.
+### Delivered Files (in `output/`)
+- **DSR_Ph3_Resubmittal_Commitment_Memo.pdf**: Formal memo to Callaway dated 10/31/2026, confirming the commitment and listing required next actions.
+- **DSR_Ph3_Landscape_Resubmittal_Memo.docx**: Editable draft of the landscape coordination summary.
+- **DSR_Irrigation_Demand_Worksheet_REVISED.xlsx**: Updated with the 208-count tree calculation.
+- **DSR_Ph3_Water_Budget_REVISED.xlsx**: Reconciled with the new irrigation demand.
+- **DSR_Ph3_Turf_Planting_Tabulation_REVISED.xlsx**: Updated frontage tree sub-totals by segment.
+- **DSR_Ph3_Resubmittal_Tracker_REVISED.xlsx**: Updated milestones and marked L-4 as resolved.
+- **DSR_Ph3_Resubmittal_Package.zip**: A consolidated archive of all deliverables.
 
-### Source References
-- **Comment Letter**: CC-PW 1st Review (10/09/2026), Comment L-4.
-- **Tracker**: `DSR_Ph3_Resubmittal_Tracker.xlsx` (Milestones and Outstanding Items).
-- **Tabulations**: `DSR_Ph3_Turf_Planting_Tabulation.xlsx` (Frontage & Trees sheet).
+### Required Next Actions
+1. **Ocotillo (11/04):** Confirm delivery of sealed L-1 through L-4 sheets incorporating the new counts and functional turf notes.
+2. **Sewer (11/13):** Follow up with CCWRD for the renewed sewer capacity letter (Comment U-2).
+3. **Fire Access (11/10):** Finalize permanent access alignment with CCFD (Comment F-1).
+4. **Signature:** Obtain the authorized owner signatory for the map certificates.

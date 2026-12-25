@@ -1,20 +1,22 @@
-I have completed the acceptance determination for Verification Register Item 054 (Block A Slab-on-Grade Fill Compaction). The final record has been saved to:
-**/filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx**
+I have completed the evaluation of the slab-on-grade fill compaction for Birchwood Village Expansion (Package A), Block A, and issued the formal determination.
 
-### **Acceptance Determination**
-**Status: REJECTED (Procedural Non-Compliance / Incorrect Basis)**
-The fill compaction results reported in **Field Density Report SF-26-0708** are technically invalid for acceptance because they were evaluated against the wrong engineering basis.
+### **Deliverable**
+*   **Path:** `/filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx`
+*   **Format:** Word document based on the Thelbridge house template, fully populated with technical findings and the rejection determination.
 
-### **Key Findings & Basis**
-1.  **Incorrect Reference Standard**: Vantree Report SF-26-0708 evaluated field results against **ASTM D698 (Standard Proctor)** with a Maximum Dry Density (MDD) of 118.6 pcf. However, **Spec 31 20 00, Article 1.2.A.2** explicitly requires **ASTM D1557 (Modified Proctor)** as the governing laboratory reference for Package A structural fill.
-2.  **Incorrect MDD Limit**: The project's approved Modified Proctor (Report VMT-25-0918-P04) establishes an **MDD of 128.4 pcf** at an Optimum Moisture Content (OMC) of 9.2%. 
-3.  **Compaction Failure**: 
-    *   The field report claims 103.6% to 106.3% compaction based on the 118.6 pcf (Standard) reference.
-    *   When recalculated against the required 128.4 pcf (Modified) reference, the actual field densities (122.9 to 126.1 pcf) achieve only **95.7% to 98.2%** compaction.
-    *   While these values exceed the 95% threshold mentioned in the field report, the use of the incorrect Proctor method renders the "Pass" determination in SF-26-0708 void.
-4.  **Testing Frequency**: The placement log shows 11,400 SF per lift. Spec 31 20 00 requires lift-by-lift verification. Report SF-26-0708 covers Lift 6 (the final lift) with 4 tests, which is sufficient for that lift, but the procedural error in Proctor selection must be corrected for the entire vertical fill section.
+### **Key Results and Determination**
+*   **Determination:** **REJECTED**.
+*   **Acceptance Basis:** Specification Section 31 20 00, Article 3.4.B, which mandates **Modified Proctor (ASTM D1557)**. The use of Standard Proctor (ASTM D698) is explicitly prohibited by Article 1.2.A.1 for this application.
+*   **Governing Limits:** Based on Lab Report **VMT-25-0918-P04** (Larchwood Pit Structural Fill):
+    *   **Density:** $\ge 95\%$ of 128.4 pcf ($\ge 122.0$ pcf).
+    *   **Moisture Content:** $8.2\%$ to $11.2\%$ ($9.2\%$ OMC $-1\% / +2\%$).
+*   **Findings from Report SF-26-0708:**
+    *   **Reference Error:** The report incorrectly evaluated results against a Standard Proctor MDD of 118.6 pcf.
+    *   **Density:** All four tests (**122.9 to 126.1 pcf**) pass the corrected 122.0 pcf threshold.
+    *   **Moisture:** **Tests FD-14 (6.1%) and FD-17 (5.8%) fail** significantly on the dry side of the required 8.2% minimum.
+    *   **Sufficiency:** The testing frequency (4 tests for 11,400 sq. ft.) meets the requirement of 1 per 5,000 sq. ft., but the results do not support acceptance.
 
-### **Required Next Actions**
-*   **Engineering Review**: The Structural Engineer of Record (SER) must confirm if 95% of Modified Proctor (ASTM D1557) is the specific limit for this slab-on-grade (standard is often 98% for structural fill).
-*   **Report Revision**: Vantree must re-issue Report SF-26-0708 using the correct reference curve (VMT-25-0918-P04).
-*   **Pre-Construction Requirement**: Per Spec 31 20 00 Section 3.16, a **proofroll** of the final lift observed by the Owner's Representative and a **final grade survey** must be in hand before any capillary break material or slab concrete is placed.
+### **Next Actions & Hold Points**
+The Contractor must scarify, moisture-condition, and re-compact the affected areas of Lift 6. Before any further construction (capillary break or slab) proceeds on this fill, the following must be provided:
+1.  **Passing Re-test Report:** Demonstrating both density and moisture compliance against the ASTM D1557 reference.
+2.  **Subgrade Documentation:** Evidence of the mandatory proof-roll observation and final grade verification for the subgrade.

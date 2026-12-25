@@ -6,8 +6,11 @@ from docx import Document
 from pypdf import PdfReader
 
 
-INVENTORY = """python3 - <<'PLE_FILES'
+INVENTORY = """python3 -I - <<'PLE_FILES'
+from importlib.util import find_spec
 import os
+import sys
+import time
 from pathlib import Path
 from zipfile import ZipFile
 from xml.etree import ElementTree
@@ -15,6 +18,14 @@ from xml.etree import ElementTree
 root = Path.cwd()
 if root == Path("/"):
     raise SystemExit
+print("Observed at", time.time_ns())
+libraries = ("openpyxl", "docx", "pptx", "reportlab", "ezdxf", "ifcopenshell",
+             "pandas", "numpy", "scipy", "pypdf", "fitz", "PIL", "matplotlib",
+             "shapely", "networkx", "xlsxwriter", "ortools")
+installed = [name for name in libraries if find_spec(name) is not None]
+print("Task Python", sys.version.split()[0])
+print("Discoverable imports:", ", ".join(installed) or "standard library only")
+print("Unavailable imports:", ", ".join(k for k in libraries if k not in installed) or "none probed")
 count = 0
 for folder, dirs, files in os.walk(root):
     dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d != "__pycache__")
@@ -39,6 +50,54 @@ for folder, dirs, files in os.walk(root):
                 detail = " | sheet index unavailable"
         print(str(path.relative_to(root)) + " (" + str(path.stat().st_size) + " bytes)" + detail)
 PLE_FILES"""
+
+
+def delivery_audit(since):
+    """Inspect work saved during this session without copying the original workspace."""
+    return "python3 - " + str(int(since)) + " <<'PLE_REVIEW'\n" + r"""
+import os, re, sys
+from pathlib import Path
+from zipfile import ZipFile
+from xml.etree import ElementTree
+
+changed = 0
+for folder, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if not d.startswith(".") and d != "__pycache__"]
+    for filename in files:
+        p = Path(folder) / filename
+        if p.is_symlink() or not p.is_file() or p.stat().st_mtime_ns < int(sys.argv[1]):
+            continue
+        if filename.startswith((".", "~$")):
+            continue
+        changed += 1
+        if changed > 32:
+            print("Additional changed files omitted.")
+            raise SystemExit
+        detail = ""
+        try:
+            if p.suffix.lower() in (".docx", ".xlsx", ".zip"):
+                with ZipFile(p) as z:
+                    if p.suffix.lower() == ".docx":
+                        doc = z.getinfo("word/document.xml")
+                        if doc.file_size <= 4000000:
+                            tree = ElementTree.fromstring(z.read(doc))
+                            text = "\n".join(
+                                "".join(node.text or "" for node in paragraph.iterfind(".//{*}t"))
+                                for paragraph in tree.iterfind(".//{*}p")
+                            )
+                            empty = re.findall(r"_{3,}|\[.{0,55}?\]|\{\{.{0,55}?\}\}|\b(?:TBD|TODO|PLACEHOLDER)\b", text, re.I)
+                            detail = f"{len(text.split())} words, possible unfilled fields: {empty[:5]}"
+                    elif p.suffix.lower() == ".xlsx":
+                        sheet_nodes = ElementTree.fromstring(z.read("xl/workbook.xml"))
+                        detail = "sheets: " + ", ".join(node.get("name","") for node in sheet_nodes.iterfind(".//{*}sheet"))
+                    else:
+                        detail = f"{len(z.namelist())} archive entries"
+        except Exception as exc:
+            detail = f"reopening failed: {type(exc).__name__}"
+        print(str(p), p.stat().st_size, "bytes", detail[:300])
+if not changed:
+    print("No changed file observed in the project folder. Application drafts may be stored separately.")
+PLE_REVIEW"""
 
 
 def text_blocks(data, suffix):

@@ -1,14 +1,19 @@
-The technical note to Marguerite Falk regarding the plume resolution for the Ocotillo WUI project (CFDME-2025-041) is complete and verified.
+I have completed the technical note required to resolve the "Resolution-basis" Item 4 on the Ocotillo peer-review checklist. The note settles the technical questions regarding the LES resolution and provides the specific path to closure for Marguerite Falk, PE.
 
-**Deliverable:**
-*   **Path:** `/filesystem/CFDME-2025-041_resolution_note_revA.docx`
-*   **Format:** Word document containing the resolution index, spatial context, and closure recommendation.
+### Deliverable
+*   **Word Note:** `/filesystem/CFDME-2025-041_resolution_note_revA.docx`
 
-**Key Findings for Marguerite:**
-*   **Plume Resolution Index ($D^*/dx$):** The index lands at **7.5**, based on a $D^*$ of **3.76 m** (30.1 MW fire) and a cell size ($dx$) of **0.5 m**. This is squarely within the required **5–10 band** per the CFD Modeling Standard.
-*   **Acceptance Basis:** The resolution rests on **CFDME_QA_Verification_Standard_rev3 §5**. The fine-grid results confirm both the $D^*/dx$ index and a **Pope resolved-energy fraction of 0.84 (84%)**, exceeding the 80% requirement.
-*   **Decision Status:** No new decision is required from Marguerite. The basis uses parameters (30.1 MW fire, 3.0 m segment) established in the **Phase 1 Scoping Memo** she signed on 10/08/2025.
-*   **Spatial & Ambient Context:**
-    *   **Spatial:** The Pope index was measured at **$0.75 D^*$** above the source, inside the region the index describes.
-    *   **Ambient:** While STP values (1.204 kg/m³) were used, the **Avra Valley site elevation** (~2300 ft) lower pressure would increase $D^*$ to ~3.9 m ($D^*/dx \approx 7.8$). The reported index of 7.5 is thus a **conservative lower bound**.
-*   **Next Steps:** Checklist Item 4 can be **closed**. The specific metrics (7.5 and 0.84) should be transcribed from the existing `three_grid_study_outputs.txt` into the Phase 1 Report rev B to settle the item.
+### Key Results and Technical Basis
+*   **Plume Resolution Index ($D^*/dx$):** The index lands at **7.52** (reported as 7.5 in the verification logs).
+    *   **Basis:** Characteristic plume diameter $D^* = 3.76\text{ m}$ (calculated at $Q = 30.1\text{ MW}$ and standard atmosphere) and a fine-grid cell size $dx = 0.5\text{ m}$.
+    *   **Status:** The result is within the required **5 to 10 band** per *QA Verification Standard rev 3, §5.1*.
+*   **Resolved Energy (Pope Index):** The resolved-TKE fraction on the fine grid is **0.84 (84%)**.
+    *   **Basis:** This exceeds the **80% minimum** required by the firm standard.
+    *   **Probe Location:** The figure was taken at a centerline probe **$0.75 D^*$ (~2.8 m)** above the fire source, which is correctly within the buoyancy-dominated region.
+*   **Site Condition Sensitivity:**
+    *   The site at **Avra Valley** (~730m elevation) has a lower air density ($\sim1.035\text{ kg/m}^3$) than the standard values used for verification ($1.204\text{ kg/m}^3$).
+    *   At site conditions, $D^*$ increases to **~3.88 m**, raising the resolution index to **~7.76**. The current verification is therefore conservative.
+*   **Resolution Acceptance:** Acceptance rests on meeting both the $D^*/dx$ band and the Pope Index threshold. These are firm-wide criteria; **no project-specific decision is required from Marguerite** regarding this basis.
+
+### Closure Recommendation
+Item 4 **cannot close yet** solely on this note; it requires a formatting change to the report. To settle the item, the resolution metrics ($D^*$, $dx$, $D^*/dx$, and Pope fraction) must be moved from **Appendix C** into the body of **Section 6**, as strictly required by *QA Verification Standard rev 3 §6*. No new simulations are required. Once these values are moved to the report body, Marguerite can sign off on Phase 1 rev B.

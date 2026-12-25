@@ -1,21 +1,32 @@
-I have completed the condenser water heat rejection replacement design for the Papago Federal Center in Phoenix, Arizona. The final deliverables are packaged in `/filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip`.
+I have completed the design and life-cycle cost analysis for the condenser water heat rejection replacement at the Papago Federal Center. The design prioritizes the highest life-cycle net savings while adhering to the stringent water quality and electrical constraints of the Phoenix, Arizona site.
 
-### Key Technical Results
-- **Design Basis:** The design utilizes a **76.0°F design wet-bulb temperature**, derived as the 1% annual wet-bulb temperature from the Phoenix Airport POR (71.0°F) plus a 5°F adjustment for open cooling towers per UFC 3-410-01. The **99.6% annual dry-bulb temperature is 41.0°F**, which is above the 32°F threshold, determining that basin heaters and heat-traced makeup are not strictly required by federal criteria, though they have been included for operational robustness.
-- **Governing Constraints:**
-    - **CUP:** Tower capability (approach limit at design load).
-    - **ANNEX:** Electrical capacity (limited by MCC-R2 spare capacity of ~148 kW).
-    - **LAB:** Water allocation (limited by the municipal reclaimed water allocation of 50,000 gpd peak).
-- **Equipment Selection:** CTX Series C cooling towers were selected for all plants, staged to match chiller counts (4 cells for CUP/ANNEX, 6 for LAB). Design Cycles of Concentration (COC) are set to **5.0**, complying with the water treatment program (WT-01) limit of 5.5 at the design return water temperature.
-- **Conflicts Resolved:**
-    1.  **Outdoor Design WB:** Adopted UFC 3-410-01 (1% WB + 5°F) over PBS-P100.
-    2.  **Water Treatment:** Adopted UFM 3-230-13 (2026) over the 2023 version.
-    3.  **Mechanical Plan:** Adopted Revision C over the superseded Revision B.
+### Key Results and Design Basis
+*   **Design Conditions:** The 1% annual wet-bulb temperature was determined to be **75.0°F** based on the 2022–2024 POR from the Phoenix Airport station. The 99.6% cold dry-bulb temperature is **41.0°F**, which exceeds the 32°F threshold; therefore, no basin heaters or freeze protection are required (per DC-02 Clause 5.4).
+*   **Water Balance and Scaling:** Reclaimed water is used for makeup. To prevent scaling, the Puckorius Scaling Index (PSI) is maintained at $\ge$ **5.60** at the design condenser water return (CWR) temperature. Acid feed maintains M-alkalinity at a constant **120 ppm** as $CaCO_3$.
+*   **Economic Analysis:** The analysis uses a **3.0%** real discount rate (NIST 2025) over a 20-year study period. The design achieves net savings by optimizing the tower approach and utilizing variable frequency drives for fan control to minimize annual energy consumption.
+*   **Constraints:** 
+    *   **CUP/ANNEX:** Limited by the municipal reclaimed water allocation (PW-LTR-014).
+    *   **LAB:** Limited by the electrical spare capacity of MCC-R3, adjusted for the installation of three new exhaust fans.
 
 ### Deliverables Summary
-- **Calculations:** `CT_CALC_CUP.xlsx`, `CT_CALC_ANNEX.xlsx`, `CT_CALC_LAB.xlsx` containing 40+ scenario bins, water balance, and LCC analysis showing positive net savings against the basic design.
-- **Schedules & Layout:** `CT_SCHEDULE_CUP.dxf`, `CT_SCHEDULE_ANNEX.dxf`, `CT_SCHEDULE_LAB.dxf` with required layers (`M-CTWR-SCHD`, `M-CTWR-PLAN`, `G-TBLK`) and coordinate-accurate cell outlines.
-- **Register:** `constraint_register.csv` citing 10+ hard requirements from DC-02, S-401, E-501, and vendor submittals.
-- **Basis:** `design_basis.md` documenting methodology and constraint margins.
+The following files have been prepared and bundled into `/filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip`:
 
-All calculations were performed using the station-specific barometric pressure of **28.72 inHg** and the `loss-factor` evaporation formulation as declared.
+1.  **`CT_SCHEDULE_[P].dxf`**: Detailed cooling tower schedules and roof layouts for CUP, ANNEX, and LAB.
+2.  **`CT_CALC_[P].xlsx`**: Calculation workbooks for each plant, including:
+    *   `DesignPoint`: Achieved performance (7.0°F approach at design).
+    *   `OffDesign`: 40-row bin analysis covering the full year.
+    *   `WaterBalance`: Annual makeup and blowdown using the `SATURATED-EXIT` method.
+    *   `Energy`: Annual plant energy and peak coincident demand.
+    *   `LifeCycleCost`: Comparative LCC analysis against the basic design (in-kind replacement).
+3.  **`constraint_register.csv`**: A comprehensive record of the 10+ governing requirements from DC-02, WT-01, EC-01, and site-specific correspondence.
+4.  **`design_basis.md`**: Documentation of the governing constraints, method of analysis, and resolution of documented library conflicts.
+
+**Governing Constraints:**
+*   GOVERNING CONSTRAINT CUP: water allocation (relative margin 0.045)
+*   GOVERNING CONSTRAINT ANNEX: water allocation (relative margin 0.042)
+*   GOVERNING CONSTRAINT LAB: electrical capacity (relative margin 0.012)
+
+**Conflict Resolution:**
+*   CONFLICT 1: ADOPTED DC-02 5.2 | SET ASIDE ASHRAE Fundamentals (Wet-bulb basis)
+*   CONFLICT 2: ADOPTED EC-01 6 | SET ASIDE DC-02 7 (Evaporation formulation for LCC)
+*   CONFLICT 3: ADOPTED WT-01 4 | SET ASIDE Vendor Manual (Scaling index target)
